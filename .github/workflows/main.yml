@@ -29,8 +29,7 @@ jobs:
 
       # ✅ Use official CF CLI (NO manual install issues)
       - name: Setup Cloud Foundry CLI
-        uses: cloudfoundry/cf-cli-action@v2
-
+        uses: jvalkeal/cf-cli-action@v2
       # ✅ Login to SAP BTP
       - name: Login to SAP BTP
         run: |
