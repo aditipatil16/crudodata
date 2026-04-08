@@ -1,0 +1,10 @@
+{
+  "routes": [
+    {
+      "source": "^/odata/(.*)$",
+      "target": "/$1",
+      "destination": "odata",
+      "authenticationType": "none"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "_version": "1.83.0",
+  "sap.app": {
+    "id": "com.sg.training.crudodata",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.22.0",
+      "toolsId": "07c7ca07-ecd3-4e18-8aca-2c52c0242501"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/V2/OData/OData.svc/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": true,
+    "dependencies": {
+      "minUI5Version": "1.146.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "com.sg.training.crudodata.i18n.i18n"
+        }
+      },
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "com.sg.training.crudodata.view",
+        "async": true,
+        "viewPath": "com.sg.training.crudodata.view"
+      },
+      "routes": [
+                {
+                    "name": "RouteView1",
+                    "pattern": "",
+                    "target": "TargetView1"
+                },
+                {
+                    "name": "Object",
+                    "pattern": "object/{path}",
+                    "target": "Object"
+                }
+            ],
+            "targets": {
+                "TargetView1": {
+                    "viewName": "View1"
+                },
+                "Object": {
+                    "viewName": "Object"
+                }
+            }
+        },
+
+    "rootView": {
+      "viewName": "com.sg.training.crudodata.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

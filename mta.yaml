@@ -1,0 +1,36 @@
+ID: crudodata
+_schema-version: '3.1'
+version: 0.0.1
+
+modules:
+  - name: crudodata
+    type: html5
+    path: .
+    build-parameters:
+      builder: custom
+      commands:
+        - npm install
+        - npx ui5 build --all
+      supported-platforms: []
+
+  - name: crudodata-deployer
+    type: com.sap.application.content
+    path: .
+    requires:
+      - name: crudodata_repo
+        parameters:
+          content-target: true
+    build-parameters:
+      build-result: dist
+      requires:
+        - name: crudodata
+          artifacts:
+            - dist/**
+          target-path: resources/
+
+resources:
+  - name: crudodata_repo   # ✅ THIS WAS MISSING / WRONG
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-plan: app-host
