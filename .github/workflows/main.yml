@@ -38,10 +38,9 @@ jobs:
       # ✅ Login to SAP BTP
       - name: Login to SAP BTP
         run: |
-                      echo "CF_API=${{ secrets.CF_API }}"
-                      cf api "${{ secrets.CF_API }}"
-                      cf auth "${{ secrets.CF_USERNAME }}" "${{ secrets.CF_PASSWORD }}"
-                      cf target -o "${{ secrets.CF_ORG }}" -s "${{ secrets.CF_SPACE }}"
+                cf api "${{ secrets.CF_API }}"
+                cf auth "${{ secrets.CF_USERNAME }}" "${{ secrets.CF_PASSWORD }}" --client-credentials
+                cf target -o "${{ secrets.CF_ORG }}" -s "${{ secrets.CF_SPACE }}"
 
       # ✅ Install Multiapps Plugin
       - name: Install Multiapps Plugin
