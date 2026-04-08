@@ -28,8 +28,11 @@ jobs:
         run: mbt build
 
       # ✅ Use official CF CLI (NO manual install issues)
-      - name: Setup Cloud Foundry CLI
-        uses: jvalkeal/cf-cli-action@v2
+      - name: Install CF CLI
+        run: |
+           sudo apt-get update
+           sudo apt-get install -y cf-cli
+           cf --version
       # ✅ Login to SAP BTP
       - name: Login to SAP BTP
         run: |
