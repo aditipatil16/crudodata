@@ -26,9 +26,9 @@ jobs:
 
       - name: Install CF CLI
         run: |
-          wget https://packages.cloudfoundry.org/stable?release=linux64-binary&source=github -O cf-cli.tgz
-          tar -xvf cf-cli.tgz
-          sudo mv cf /usr/local/bin
+              curl -L "https://packages.cloudfoundry.org/stable?release=linux64-binary&source=github" -o cf-cli.tgz
+              tar -xvf cf-cli.tgz
+              sudo mv cf /usr/local/bin
 
       - name: Install Multiapps Plugin
         run: cf install-plugin multiapps -f
