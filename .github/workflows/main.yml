@@ -13,34 +13,35 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v3
 
+      # ✅ Node version FIXED (required for UI5)
       - name: Setup Node.js
         uses: actions/setup-node@v3
         with:
           node-version: 20
 
+      # ✅ Install MBT
       - name: Install MBT
         run: npm install -g mbt
 
+      # ✅ Build MTA
       - name: Build MTA
         run: mbt build
 
-      - name: Install CF CLI
-        run: |
-              curl -L "https://packages.cloudfoundry.org/stable?release=linux64-binary&source=github" -o cf-cli.tgz
-              tar -xvf cf-cli.tgz
-              chmod +x cf
-              sudo mv cf /usr/local/bin
-              cf --version
+      # ✅ Use official CF CLI (NO manual install issues)
+      - name: Setup Cloud Foundry CLI
+        uses: cloudfoundry/cf-cli-action@v2
 
-      - name: Install Multiapps Plugin
-        run: |
-              cf install-plugin multiapps -f
-              cf plugins
-
+      # ✅ Login to SAP BTP
       - name: Login to SAP BTP
         run: |
           cf api ${{ secrets.CF_API }}
-          cf login -u ${{ secrets.CF_USERNAME }} -p ${{ secrets.CF_PASSWORD }} -o ${{ secrets.CF_ORG }} -s ${{ secrets.CF_SPACE }}
+          cf auth ${{ secrets.CF_USERNAME }} ${{ secrets.CF_PASSWORD }}
+          cf target -o ${{ secrets.CF_ORG }} -s ${{ secrets.CF_SPACE }}
 
+      # ✅ Install Multiapps Plugin
+      - name: Install Multiapps Plugin
+        run: cf install-plugin multiapps -f
+
+      # ✅ Deploy MTA
       - name: Deploy MTA
         run: cf deploy mta_archives/*.mtar
