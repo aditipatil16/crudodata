@@ -28,10 +28,14 @@ jobs:
         run: |
               curl -L "https://packages.cloudfoundry.org/stable?release=linux64-binary&source=github" -o cf-cli.tgz
               tar -xvf cf-cli.tgz
+              chmod +x cf
               sudo mv cf /usr/local/bin
+              cf --version
 
       - name: Install Multiapps Plugin
-        run: cf install-plugin multiapps -f
+        run: |
+              cf install-plugin multiapps -f
+              cf plugins
 
       - name: Login to SAP BTP
         run: |
