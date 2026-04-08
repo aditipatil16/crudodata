@@ -30,9 +30,11 @@ jobs:
       # ✅ Use official CF CLI (NO manual install issues)
       - name: Install CF CLI
         run: |
-           sudo apt-get update
-           sudo apt-get install -y cf-cli
-           cf --version
+                   wget -q https://packages.cloudfoundry.org/stable?release=linux64-binary -O cf.tgz
+                    tar -xvf cf.tgz
+                    chmod +x cf8
+                   sudo mv cf8 /usr/local/bin/cf
+                     cf --version
       # ✅ Login to SAP BTP
       - name: Login to SAP BTP
         run: |
