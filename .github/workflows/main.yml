@@ -1,0 +1,42 @@
+name: SAP BTP CI/CD
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: Install MBT
+        run: npm install -g mbt
+
+      - name: Build MTA
+        run: mbt build
+
+      - name: Install CF CLI
+        run: |
+          wget https://packages.cloudfoundry.org/stable?release=linux64-binary&source=github -O cf-cli.tgz
+          tar -xvf cf-cli.tgz
+          sudo mv cf /usr/local/bin
+
+      - name: Install Multiapps Plugin
+        run: cf install-plugin multiapps -f
+
+      - name: Login to SAP BTP
+        run: |
+          cf api ${{ secrets.CF_API }}
+          cf login -u ${{ secrets.CF_USERNAME }} -p ${{ secrets.CF_PASSWORD }} -o ${{ secrets.CF_ORG }} -s ${{ secrets.CF_SPACE }}
+
+      - name: Deploy MTA
+        run: cf deploy mta_archives/*.mtar
